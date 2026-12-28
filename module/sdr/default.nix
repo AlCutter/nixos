@@ -66,11 +66,17 @@
   # Grant non-root USB access
   users.users.al.extraGroups = [ "plugdev" ];
 
+  # sdroxide's udev rules (RTL-SDR, RX-888, Airspy, HackRF, ...), shipped in
+  # the package under $out/etc/udev/rules.d.
+  services.udev.packages = [ pkgs.sdroxide ];
+
   nixpkgs.overlays = [
     (self: super: {
       soapysdr-with-plugins = super.soapysdr.override {
         extraPackages = [ self.soapyrtlsdr self.soapysdrplay ];
       };
+
+      sdroxide = self.callPackage ../../pkgs/sdroxide/package.nix { };
     })
   ];
 
@@ -81,11 +87,13 @@
 
   # SDR applications available in nixpkgs
   environment.systemPackages = with pkgs; [
+    limesuite
     sdrpp        # Cross-platform SDR software
     gqrx         # SDR receiver
     rtl-sdr      # RTL2832U utilities
     soapysdr-with-plugins     # Hardware abstraction layer
     soapyremote
+    sdroxide          # SDR transceiver (SoapySDR + native USB drivers)
     wsjtx
     wsjtz
   ];
