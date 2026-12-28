@@ -74,6 +74,11 @@
     })
   ];
 
+  programs.onair = {
+    enable = true;
+    users = [ "al" ];
+  };
+
   # SDR applications available in nixpkgs
   environment.systemPackages = with pkgs; [
     sdrpp        # Cross-platform SDR software

@@ -202,6 +202,26 @@
         "type": "github"
       }
     },
+    "onair": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1798089755,
+        "narHash": "sha256-woDPFS6WqVcUHnuwXwHCJNiUn2CFZBjxrt29rBhqzbU=",
+        "owner": "adswill",
+        "repo": "OnAir-SDR",
+        "rev": "d411bcfdc2e2cef0ca376d21c677d8a267a1b671",
+        "type": "github"
+      },
+      "original": {
+        "owner": "adswill",
+        "repo": "OnAir-SDR",
+        "type": "github"
+      }
+    },
     "opencode-v2": {
       "inputs": {
         "nixpkgs": "nixpkgs_5"
@@ -227,6 +247,7 @@
         "home-manager": "home-manager_2",
         "nixos-hardware": "nixos-hardware",
         "nixpkgs": "nixpkgs_4",
+        "onair": "onair",
         "opencode-v2": "opencode-v2"
       }
     },

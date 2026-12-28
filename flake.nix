@@ -29,14 +29,19 @@
     */
     ghostty.url = "github:ghostty-org/ghostty";
     opencode-v2.url = "github:aijorgenson/opencode-v2-cli-nixos";
+    onair = {
+      url = "github:adswill/OnAir-SDR";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
-  outputs = inputs@{ nixpkgs, agypkg, ghostty, opencode-v2, home-manager, ... }: {
+  outputs = inputs@{ nixpkgs, agypkg, ghostty, opencode-v2, onair, home-manager, ... }: {
     nixosConfigurations = {
       altered = nixpkgs.lib.nixosSystem {
         system = "x86_64-linux";
         specialArgs = { inherit nixpkgs; inputs = inputs; };
         modules = [
+          onair.nixosModules.default
           ./host/base
           ./host/altered
         ];
@@ -58,6 +63,7 @@
         system = "x86_64-linux";
         specialArgs = { inherit nixpkgs; inputs = inputs; };
         modules = [
+          onair.nixosModules.default
           ./host/base
           ./host/skyhook
         ];

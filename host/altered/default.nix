@@ -211,6 +211,7 @@ in
     usbutils
     alsa-utils
     mesa
+    mplayer
 
     brightnessctl
     playerctl
